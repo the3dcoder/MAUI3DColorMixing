@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>HueForgeClone Mixer Demo</title>
+    <style>
+        body { font-family: system-ui, sans-serif; background:#111; color:#eee; margin:0; padding:12px; }
+        .row { display:flex; gap:8px; align-items:center; margin-bottom:8px; }
+        input[type="color"]{ width: 40px; height: 30px; border: none; padding:0; }
+        #preview { width:100%; height:180px; background:linear-gradient(90deg, #000, #fff); border-radius:8px; }
+        button { background:#333; color:#fff; border:1px solid #555; padding:8px 12px; border-radius:8px; }
+    </style>
+</head>
+<body>
+    <h3>Placeholder Mixer</h3>
+    <div class="row">
+        <label>Layers:</label>
+        <input id="layers" type="number" min="1" max="20" step="1" value="5"/>
+        <label>Color A</label><input id="c1" type="color" value="#ff0000"/>
+        <label>Color B</label><input id="c2" type="color" value="#00ff00"/>
+        <label>Color C</label><input id="c3" type="color" value="#0000ff"/>
+        <button onclick="compute()">Compute</button>
+        <button onclick="sendPlan()">Export Plan → App</button>
+    </div>
+    <div id="preview"></div>
+    <script>
+        function compute(){
+            const L = parseInt(document.getElementById('layers').value||'5',10);
+            const c1 = document.getElementById('c1').value;
+            const c2 = document.getElementById('c2').value;
+            const c3 = document.getElementById('c3').value;
+            document.getElementById('preview').style.background =
+                `linear-gradient(90deg, ${c1}, ${c2}, ${c3})`;
+            window._lastPlan = { version:1, layers:L, colors:[c1,c2,c3] };
+        }
+        function sendPlan(){
+            const data = encodeURIComponent(JSON.stringify(window._lastPlan||{hello:'world'}));
+            window.location.href = "app://plan?data=" + data; // MAUI intercepts and cancels nav
+        }
+        compute();
+    </script>
+</body>
+</html>

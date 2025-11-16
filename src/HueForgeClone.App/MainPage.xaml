@@ -1,0 +1,46 @@
+
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="HueForgeClone.App.MainPage"
+             Title="HueForgeClone">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+            <Label Text="Mixer (WebView demo)" FontAttributes="Bold" />
+            <WebView x:Name="MixerWebView" HeightRequest="300" />
+            <BoxView HeightRequest="1" BackgroundColor="#444444" />
+            <Label Text="Export settings" FontAttributes="Bold" />
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto">
+                <Label Text="TargetWidthPx" />
+                <Entry x:Name="TargetWidthEntry" Grid.Column="1" Text="200" Keyboard="Numeric"/>
+                <Label Grid.Column="2" Text="px" HorizontalOptions="End" />
+
+                <Label Grid.Row="1" Text="PixelSizeMm" />
+                <Entry x:Name="PixelSizeEntry" Grid.Row="1" Grid.Column="1" Text="0.2" Keyboard="Numeric"/>
+                <Label Grid.Row="1" Grid.Column="2" Text="mm" HorizontalOptions="End" />
+            </Grid>
+
+            <Grid ColumnDefinitions="*,*,*" RowDefinitions="Auto,Auto,Auto">
+                <Label Text="LayerHeightMm" />
+                <Entry x:Name="LayerHeightEntry" Grid.Column="1" Text="0.12" Keyboard="Numeric"/>
+                <Label Grid.Column="2" Text="mm" HorizontalOptions="End" />
+
+                <Label Grid.Row="1" Text="BaseThicknessMm" />
+                <Entry x:Name="BaseThicknessEntry" Grid.Row="1" Grid.Column="1" Text="0.6" Keyboard="Numeric"/>
+                <Label Grid.Row="1" Grid.Column="2" Text="mm" HorizontalOptions="End" />
+
+                <Label Grid.Row="2" Text="BorderMm" />
+                <Entry x:Name="BorderEntry" Grid.Row="2" Grid.Column="1" Text="1.0" Keyboard="Numeric"/>
+                <Label Grid.Row="2" Grid.Column="2" Text="mm" HorizontalOptions="End" />
+            </Grid>
+
+            <HorizontalStackLayout Spacing="12">
+                <Button Text="Pick Image" Clicked="OnPickImageClicked" />
+                <Button Text="Export STL" Clicked="OnExportClicked" />
+            </HorizontalStackLayout>
+
+            <Label x:Name="SelectedImageLabel" Text="No image selected." />
+            <Label x:Name="ResultLabel" Text="Awaiting export..." LineBreakMode="WordWrap" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
